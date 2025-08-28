@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Janhvi Wadhwa — UI/UX & App Developer</title>
+  <meta name="description" content="Portfolio of Janhvi Wadhwa " />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0b10;
+      --card: rgba(255,255,255,0.06);
+      --card-strong: rgba(255,255,255,0.12);
+      --text: #e8e8ee;
+      --muted: #b8b8c7;
+      --brand: #8b5cf6; /* violet-500 */
+      --accent: #22d3ee; /* cyan-400 */
+      --stroke: rgba(255,255,255,0.16);
+      --shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 -1px 0 rgba(255,255,255,.06);
+      --radius-2xl: 1.25rem;
+    }
+    .light{
+      --bg: #f7f7fb;
+      --card: rgba(10,10,20,0.04);
+      --card-strong: rgba(10,10,20,0.06);
+      --text: #0e1023;
+      --muted: #3f4461;
+      --stroke: rgba(15,15,30,0.12);
+      --shadow: 0 10px 30px rgba(20,20,40,.06), inset 0 -1px 0 rgba(10,10,20,.04);
+    }
+    
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 800px at 80% -10%, rgba(139,92,246,.25), transparent 60%),
+      radial-gradient(1000px 600px at -20% 10%, rgba(34,211,238,.25), transparent 60%), var(--bg);
+      color:var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.6; letter-spacing:.1px;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Layout */
+    .container{width:min(1120px, 92vw); margin-inline:auto}
+    .grid{display:grid; gap:1.25rem}
+
+    /* Top Nav */
+    .nav{
+      position:sticky; top:0; z-index:20; backdrop-filter: blur(8px);
+      background:linear-gradient(to bottom, rgba(10,10,20,.6), rgba(10,10,20,0));
+      border-bottom:1px solid var(--stroke);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:.75rem 0}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:.3px}
+    .brand-dot{width:.75rem; height:.75rem; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--accent)); box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+    .nav a{opacity:.9}
+    .nav-links{display:flex; gap:1rem; align-items:center}
+    .theme-toggle{border:1px solid var(--stroke); background:var(--card); padding:.55rem .75rem; border-radius:999px; display:flex; gap:.5rem; align-items:center; cursor:pointer; box-shadow:var(--shadow)}
+
+    /* Hero */
+    .hero{padding:5.5rem 0 3rem}
+    .hero-wrap{display:grid; grid-template-columns:1.2fr .8fr; gap:1.5rem}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--stroke); background:linear-gradient(180deg, var(--card-strong), var(--card)); padding:.35rem .7rem; border-radius:999px; font-size:.85rem; color:var(--muted); box-shadow:var(--shadow)}
+    .title{font-family:"Plus Jakarta Sans", Inter, system-ui; font-weight:800; font-size:clamp(2.1rem, 2.5vw + 1.2rem, 3.4rem); line-height:1.1; letter-spacing:.2px; margin:.9rem 0}
+    .subtitle{font-size:1.05rem; color:var(--muted)}
+    .cta{display:flex; flex-wrap:wrap; gap:.85rem; margin-top:1.4rem}
+    .btn{padding:.9rem 1.15rem; border-radius:1rem; border:1px solid var(--stroke); background:var(--card); font-weight:600; box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--accent)); color:white; border:none}
+    .stats{display:flex; gap:1rem; margin-top:1.25rem; color:var(--muted)}
+
+    /* Cards */
+    .section{padding:2.8rem 0}
+    .section-header{display:flex; align-items:end; justify-content:space-between; margin-bottom:1.25rem}
+    .section h2{font-family:"Plus Jakarta Sans"; font-size:1.6rem; margin:0}
+    .kicker{color:var(--muted); font-weight:600; letter-spacing:.2px; text-transform:uppercase; font-size:.85rem}
+
+    .cards{display:grid; grid-template-columns:repeat(12, 1fr); gap:1rem}
+    .card{grid-column:span 12; background:linear-gradient(180deg, var(--card-strong), var(--card)); border:1px solid var(--stroke); border-radius:var(--radius-2xl); padding:1.1rem; box-shadow:var(--shadow); transition:transform .25s ease, border-color .25s ease}
+    .card:hover{transform:translateY(-2px); border-color:rgba(139,92,246,.5)}
+    .card-title{display:flex; justify-content:space-between; align-items:center; gap:.75rem}
+    .chip{font-size:.75rem; padding:.35rem .6rem; border-radius:999px; border:1px solid var(--stroke); background:var(--card)}
+    .meta{color:var(--muted); font-size:.92rem}
+    .card .actions{display:flex; gap:.6rem; margin-top:.8rem}
+
+    /* Two-col timelines */
+    .timeline{display:grid; grid-template-columns:repeat(12,1fr); gap:1rem}
+    .timeline .item{grid-column:span 12; background:linear-gradient(180deg, var(--card-strong), var(--card)); border:1px solid var(--stroke); border-radius:1rem; padding:1rem; box-shadow:var(--shadow)}
+    .item .row{display:flex; align-items:center; justify-content:space-between; gap:.75rem}
+
+    /* Skills */
+    .pill{display:inline-flex; align-items:center; gap:.4rem; padding:.5rem .7rem; border:1px solid var(--stroke); background:var(--card); border-radius:999px; font-size:.92rem; margin:.35rem; white-space:nowrap}
+    .skill-group{display:flex; flex-wrap:wrap}
+
+    /* Footer */
+    footer{padding:2.5rem 0; border-top:1px solid var(--stroke); color:var(--muted)}
+
+    /* Responsive */
+    @media (min-width:720px){
+      .card.span-6{grid-column:span 6}
+      .card.span-4{grid-column:span 4}
+      .card.span-8{grid-column:span 8}
+      .timeline .item.span-6{grid-column:span 6}
+    }
+    @media (max-width:900px){
+      .hero-wrap{grid-template-columns:1fr}
+    }
+
+    /* Motion */
+    @media (prefers-reduced-motion:no-preference){
+      .fade-in{opacity:0; transform:translateY(8px); animation:fade .7s ease var(--d,0s) forwards}
+      @keyframes fade{to{opacity:1; transform:none}}
+    }
+
+    /* Accessibility helpers */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Janhvi Wadhwa</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+  <section class="hero">
+  <div class="hero-wrap">
+    <div>
+      <h1 class="title fade-in" style="--d:.15s">Designing clear, delightful interfaces — and building them with code.</h1>
+      <p class="subtitle fade-in" style="--d:.25s">I'm <strong>Janhvi Wadhwa</strong>, a UI/UX-focused developer crafting mobile-first experiences. I blend interaction design, motion, and clean engineering to ship polished products.</p>
+      <div class="cta fade-in" style="--d:.35s">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="https://drive.google.com/file/d/1OOvjC6H8F1DsXJFb2aM2KX2S8FE1XFDI/view?usp=sharing" download>Download Résumé</a>
+      </div>
+      <div class="stats fade-in" style="--d:.45s">
+        <span>6+ hackathons</span>
+        <span>2 IEEE papers</span>
+        <span>Android & Web</span>
+      </div>
+    </div>
+
+    <div class="fade-in" style="--d:.25s">
+      <img src="jwwww.gif" alt="Working on laptop illustration" 
+           style="border-radius:1rem; box-shadow:var(--shadow); width:500px; height:auto;">
+    </div>
+  </div>
+</section>
+
+
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Selected Work</div>
+          <h2>Projects</h2>
+        </div>
+        <div class="kicker">Case-study ready</div>
+      </div>
+      <div class="cards">
+        <!-- Wander Wise -->
+        <article class="card span-6">
+          <div class="card-title">
+            <h3>Wander Wise — AI Travel Suggestion App</h3>
+            <span class="chip">Android · Java</span>
+          </div>
+          <p class="meta">AI chat interface that crafts personalized itineraries with budget filters and nearby recommendations.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/janhviwadhwa/Wanderwise" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="#" onclick="openCase('wanderwise')">Read case</a>
+          </div>
+        </article>
+        <!-- ShopTogether -->
+        <article class="card span-6">
+          <div class="card-title">
+            <h3>ShopTogether — Myntra Hackathon</h3>
+            <span class="chip">Product · UI/UX</span>
+          </div>
+          <p class="meta">Collaborative shopping experience surfacing trending products via community engagement and ratings.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/janhviwadhwa/ShopTogetherMYNTRA" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="#" onclick="openCase('shoptogether')">Read case</a>
+          </div>
+        </article>
+        <!-- Weather App -->
+        <article class="card span-6">
+          <div class="card-title">
+            <h3>Weather Forecasting App</h3>
+            <span class="chip">Android · OpenWeather</span>
+          </div>
+          <p class="meta">Real‑time weather with custom motion and responsive UI. Features temperature, humidity, wind — powered by OpenWeather API.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/amansuthar12/weatherapp.CU" target="_blank" rel="noopener">Repo</a>
+            <a class="btn" href="#" onclick="openCase('weatherapp')">Read case</a>
+          </div>
+        </article>
+        <!-- Hackathon / Concept -->
+        <article class="card span-6">
+          <div class="card-title">
+            <h3>Surakshit — Safety App Concept</h3>
+            <span class="chip">Concept · UI/UX</span>
+          </div>
+          <p class="meta">Monitor Me, Crime Prediction, Panic Alarm, and Schedule Check‑Ins — designed for proactive personal safety.</p>
+          <div class="actions">
+            <a class="btn" href="#" onclick="openCase('surakshit')">Read case</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Career</div>
+          <h2>Experience</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="item span-6">
+          <div class="row"><strong>Android App Development Intern — Devtern</strong><span class="meta">Apr 2024 – Jun 2024 · Remote</span></div>
+          <ul>
+            <li>Planned, researched, and implemented program logic with robust testing.</li>
+            <li>Turned requirements into functional mobile features; improved UI/UX and performance.</li>
+            <li>Worked in Agile with iterative delivery.</li>
+          </ul>
+        </div>
+        <div class="item span-6">
+          <div class="row"><strong>Content Writing Intern — Kshitiksha Foundation</strong><span class="meta">Apr 2024 – Jun 2024 · Remote</span></div>
+          <ul>
+            <li>Created awareness content across conservation, education, mental health.</li>
+            <li>Aligned tone with org voice; supported social media outreach and campaign ideation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section" id="education">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Background</div>
+          <h2>Education & Certifications</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card span-8">
+          <div class="card-title"><strong>BE CSE (AIML)</strong><span class="chip">Chandigarh University · 2022–Present</span></div>
+          <p class="meta">Current CGPA: 7.44/10</p>
+        </div>
+        <div class="card span-4">
+          <div class="card-title"><strong>Core CS Courses</strong></div>
+          <p class="meta">DSA · OOPS · DBMS · OS</p>
+        </div>
+        <div class="card span-6">
+          <div class="card-title"><strong>Meta Android Developer</strong><span class="chip">Coursera</span></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-title"><strong>Azure AI Fundamentals</strong><span class="chip">Microsoft</span></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-title"><strong>OCI 2024 GenAI Certified Professional</strong><span class="chip">Oracle</span></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-title"><strong>Play Store Listing</strong><span class="chip">Google Play Academy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Toolbox</div>
+          <h2>Skills</h2>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-group">
+          <span class="pill">UI/UX </span>
+          <span class="pill">Android Studio</span>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">Java</span>
+          <span class="pill">Firebase</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Git</span>
+          <span class="pill">GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications & Achievements -->
+    <section id="publications" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Research</div>
+          <h2>Publications</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card span-6">
+          <div class="card-title"><strong>Enhanced Weather Forecasting with Hybrid K-Means & DBSCAN</strong><span class="chip">IEEE Xplore · 2025</span></div>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://doi.org/10.1109/ICACCTech65084.2024.00055">View Paper</a></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-title"><strong>Automatic Waste Segregation Using Sensors and Bolts</strong><span class="chip">IEEE Xplore · 2025</span></div>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/10918492">View Paper</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Leadership</div>
+          <h2>Community & Misc</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card span-6">
+          <div class="card-title"><strong>Social Media Lead</strong><span class="chip">GDG Chandigarh University · 2024–2025</span></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-title"><strong>Hackathons</strong><span class="chip">6+ participated</span></div>
+          <p class="meta">Problem solving, teamwork, and rapid prototyping.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Say hello</div>
+          <h2>Contact</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card span-6">
+          <p><strong>Email:</strong> <a href="mailto:janhviwadhwa972@gmail.com">janhviwadhwa972@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+919996808226">+91 99968 08226</a></p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/janhviwadhwa" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://leetcode.com/u/janhviwadhwa972/" target="_blank" rel="noopener">LeetCode</a>
+          </div>
+        </div>
+        <div class="card span-6">
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <label class="sr-only" for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required style="width:100%; padding:0.9rem 1rem; border-radius:0.9rem; border:1px solid var(--stroke); background:var(--card); color:var(--text); margin-bottom:.7rem" />
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Email" required style="width:100%; padding:0.9rem 1rem; border-radius:0.9rem; border:1px solid var(--stroke); background:var(--card); color:var(--text); margin-bottom:.7rem" />
+            <label class="sr-only" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project…" rows="4" required style="width:100%; padding:0.9rem 1rem; border-radius:0.9rem; border:1px solid var(--stroke); background:var(--card); color:var(--text);"></textarea>
+            <div class="actions" style="margin-top:.8rem"><button class="btn primary" type="submit">Send</button></div>
+            <p id="formStatus" class="meta" role="status" aria-live="polite" style="margin-top:.6rem"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year"></span> · Janhvi Wadhwa · <a href="#top">Back to top</a></p>
+  </footer>
+
+  <template id="case-wanderwise">
+    <h3>Wander Wise — Case Study</h3>
+    <p><strong>Role:</strong> Product design, interaction design, Android implementation</p>
+    <ul>
+      <li>Problem framing: planning trips is tedious and budget‑bound.</li>
+      <li>Flow: onboarding → preference capture → AI itinerary → refine via chat.</li>
+      <li>UI: card-based itinerary, budget chips, empty‑state illustrations.</li>
+      <li>Outcomes: faster planning; qualitative feedback from peers.</li>
+    </ul>
+  </template>
+  <template id="case-shoptogether">
+    <h3>ShopTogether — Case Study</h3>
+    <p><strong>Role:</strong> UX lead, prototyping, visual design</p>
+    <ul>
+      <li>Hypothesis: social signals improve product discovery.</li>
+      <li>Key screens: trending feed, product detail with social proof, live collab.</li>
+      <li>Design system: tokens for color, spacing, shadows; states and motion.</li>
+    </ul>
+  </template>
+  <template id="case-weatherapp">
+    <h3>Weather App — Case Study</h3>
+    <ul>
+      <li>Information hierarchy for at‑a‑glance reading.</li>
+      <li>Micro‑interactions with Lottie for state changes.</li>
+      <li>Performance: cached requests; graceful skeleton loading.</li>
+    </ul>
+  </template>
+  <template id="case-surakshit">
+    <h3>Surakshit — Safety App Concept</h3>
+    <ul>
+      <li>Monitor Me (live location to control room)</li>
+      <li>Crime Prediction (map heat‑zones)</li>
+      <li>Panic Alarm (high‑decibel alert)</li>
+      <li>Schedule Check‑Ins (missed‑arrival notifications)</li>
+    </ul>
+  </template>
+
+  <!-- Modal -->
+  <div id="modal" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.4); backdrop-filter:blur(4px); z-index:40">
+    <div role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="width:min(760px,92vw); max-height:82vh; overflow:auto; background:var(--bg); border:1px solid var(--stroke); box-shadow:var(--shadow); border-radius:1.2rem; padding:1.1rem">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:.75rem">
+        <h3 id="modalTitle" style="margin:.25rem 0">Case Study</h3>
+        <button class="btn" onclick="closeCase()">Close</button>
+      </div>
+      <div id="modalBody" class="meta" style="margin-top:.25rem"></div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle with localStorage
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light'){ document.body.classList.add('light'); themeLabel.textContent = 'Light'; }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      themeLabel.textContent = isLight ? 'Light' : 'Dark';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // Smooth scroll (native CSS behavior in most browsers)
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Modal logic for cases
+    function openCase(id){
+      const tpl = document.getElementById('case-' + id);
+      const body = document.getElementById('modalBody');
+      body.innerHTML = tpl ? tpl.innerHTML : '<p>Case study coming soon.</p>';
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeCase(){ document.getElementById('modal').style.display = 'none'; }
+
+    // Contact form (demo only)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      document.getElementById('formStatus').textContent = `Thanks, ${name}! I\'ll get back to you soon.`;
+      e.target.reset();
+      return false;
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+
+    // TODO: Replace RESUME_LINK_HERE with your actual resume file URL
+  </script>
+</body>
+</html>
